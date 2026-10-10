@@ -1,0 +1,26 @@
+
+body {
+  font-family: "Libre Caslon Condensed", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+/*başlangıçta tüm sayfaları gizli olacak*/
+.section{
+    display: none;
+}
+/*ilk bölümde home kısmı görünür olacak*/
+#home {
+display: block;
+}
+h1{
+    cursor: pointer;/*başlıklar tıklanabilir olacak tıklama tuşu*/
+}
+.slider-fotograf img {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+}
+.slayt{
+    display: none;
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GaziantepOkul.Org</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1 onclick="sayfaDegiştir('home')">GaziantepOkul.Org</h1>
+        <button onclick="sayfaDegiştir('home')" class="nav-link">Ana Sayfa</button>
+        <button onclick="sayfaDegiştir('announcement')" class="nav-link">Duyurular</button>
+        <button onclick="sayfaDegiştir('fixture')" class="nav-link">Fikstür</button>
+        <button onclick="sayfaDegiştir('GCO')" class="nav-link">G.C.O</button>
+        <button onclick="sayfaDegiştir('İfet')" class="nav-link">İfet</button>
+        <button onclick="sayfaDegiştir('OSK')" class="nav-link">O.S.K</button>
+        <button onclick="sayfaDegiştir('Documents')" class="nav-link">Belgeler</button>
+        <button onclick="sayfaDegiştir('Schools')" class="nav-link">Okullar</button>
+    </header>
+    <main>
+        <div id="home" class="section">
+            <h2>Ana Sayfa</h2>
+            <p>Burası ana sayfa bölümü.</p>
+        <div class="slider-fotograf">
+            <img src="images/fotograf1.jpg" class="slayt">
+            <img src="images/fotograf2.jpg" class="slayt">
+            <img src="images/fotograf3.jpg" class="slayt">
+        </div>
+        <div class="slider-butonlar">
+            <button onclick="resimGecis(-1)"> ❮ Önceki</button>
+            <button onclick="resimGecis(1)">Sonraki ❯ </button>
+        </div>
+        </div>
+        <div id="announcement"class="section">
+            <h2>Duyurular</h2>
+            <p>Burası duyurular bölümü.</p>
+        </div>
+        <div id="fixture" class="section">
+            <h2>Fikstür</h2>
+            <p>Burası fikstür bölümü.</p>
+        </div>
+        <div id="GCO" class="section">
+            <h2>G.C.O</h2>
+            <p>Burası G.C.O bölümü.</p>
+        </div>
+        <div id="İfet" class="section">
+            <h2>İfet</h2>
+            <p>Burası İfet bölümü.</p>
+        </div>
+        <div id="OSK" class="section">
+            <h2>O.S.K</h2>
+            <p>Burası O.S.K bölümü.</p>
+        </div>
+        <div id="Documents" class="section">
+            <h2>Belgeler</h2>
+            <p>Burası Belgeler bölümü.</p>
+        </div>
+        <div id="Schools" class="section">
+            <h2>Okullar</h2>
+            <p>Burası Okullar bölümü.</p>
+        </div>
+    </main>
+    <footer>
+
+    </footer>
+    <script src="index.js"></script>
+</body>
+
+</html>
