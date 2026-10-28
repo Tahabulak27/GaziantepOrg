@@ -1,26 +1,85 @@
-
 body {
   font-family: "Libre Caslon Condensed", serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
+  margin: 0;
+  padding: 0;
+  background-color: #f7f9fc;
 }
-/*başlangıçta tüm sayfaları gizli olacak*/
-.section{
+
+/* Başlangıçta tüm sayfalar gizli olacak */
+.section {
     display: none;
 }
-/*ilk bölümde home kısmı görünür olacak*/
+
+/* İlk açılışta sadece Home kısmı görünür olacak */
 #home {
-display: block;
+    display: block;
 }
-h1{
-    cursor: pointer;/*başlıklar tıklanabilir olacak tıklama tuşu*/
+
+h1 {
+    cursor: pointer; /* Başlığa tıklayınca ana sayfaya döner */
 }
+
+/* Slider kutusu ve gölgesi */
+.slider-fotograf {
+    position: relative;
+    max-width: 750px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    background-color: #111;
+}
+
 .slider-fotograf img {
     width: 100%;
-    max-width: 600px;
-    border-radius: 10px;
+    height: 400px;
+    object-fit: cover;
+    display: block;
 }
-.slayt{
+
+.slayt {
     display: none;
+    position: relative;
+}
+
+/* Resmin altındaki haber başlığı şeridi */
+.slayt-yazi {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    color: #ffffff;
+    padding: 25px 20px 15px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Slider altındaki Önceki / Sonraki butonları */
+.slider-butonlar {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+.slider-butonlar button {
+    padding: 8px 20px;
+    margin: 0 6px;
+    cursor: pointer;
+    border: none;
+    background-color: #0d3b66;
+    color: white;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.slider-butonlar button:hover {
+    background-color: #08233d;
+    transform: scale(1.05);
 }
