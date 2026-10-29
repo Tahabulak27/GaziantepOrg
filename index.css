@@ -11,22 +11,33 @@ body {
 /* Başlangıçta tüm sayfalar gizli olacak */
 .section {
     display: none;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 /* İlk açılışta sadece Home kısmı görünür olacak */
 #home {
     display: block;
+    text-align: center;
 }
 
 h1 {
     cursor: pointer; /* Başlığa tıklayınca ana sayfaya döner */
 }
 
-/* Slider kutusu ve gölgesi */
-.slider-fotograf {
+/* Slider Ana Kapsayıcı (Ortalayan kutu) */
+.slider-kapsayici {
     position: relative;
     max-width: 750px;
-    margin: 20px auto;
+    width: 100%;
+    margin: 25px auto;
+}
+
+/* Resimlerin durduğu çerçeve */
+.slider-fotograf {
+    position: relative;
+    width: 100%;
     overflow: hidden;
     border-radius: 12px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
@@ -57,29 +68,40 @@ h1 {
     font-size: 20px;
     font-weight: bold;
     text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    text-align: left;
 }
 
-/* Slider altındaki Önceki / Sonraki butonları */
-.slider-butonlar {
-    text-align: center;
-    margin-top: 10px;
-    margin-bottom: 25px;
-}
-
-.slider-butonlar button {
-    padding: 8px 20px;
-    margin: 0 6px;
-    cursor: pointer;
+/* Ok Butonlarının Tasarımı */
+.slider-ok {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #ffffff;
     border: none;
-    background-color: #0d3b66;
-    color: white;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: bold;
-    transition: background-color 0.2s, transform 0.1s;
+    font-size: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.slider-butonlar button:hover {
-    background-color: #08233d;
-    transform: scale(1.05);
+.slider-ok:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: translateY(-50%) scale(1.15);
+}
+
+/* Sol Ok */
+.sol-ok {
+    left: 15px;
+}
+
+/* Sağ Ok */
+.sag-ok {
+    right: 15px;
 }

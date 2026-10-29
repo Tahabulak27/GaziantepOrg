@@ -29,14 +29,13 @@
         <div id="home" class="section">
             <h2>Ana Sayfa</h2>
             <p>Burası ana sayfa bölümü.</p>
-        <div class="slider-fotograf" id="sliderKutusu">
+            <div class="slider-kapsayici">
+                <button class="slider-ok sol-ok" onclick="resimGecis(-1)">❮</button>
+                <div class="slider-fotograf" id="sliderKutusu"></div>
+                <button class="slider-ok sag-ok" onclick="resimGecis(1)">❯</button>
+            </div>
         </div>
-        <div class="slider-butonlar">
-            <button onclick="resimGecis(-1)"> ❮ Önceki</button>
-            <button onclick="resimGecis(1)">Sonraki ❯ </button>
-        </div>
-        </div>
-        <div id="announcement"class="section">
+        <div id="announcement" class="section">
             <h2>Duyurular</h2>
             <p>Burası duyurular bölümü.</p>
         </div>
