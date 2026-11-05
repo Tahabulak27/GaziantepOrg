@@ -11,6 +11,16 @@ function sayfaDegiştir(sayfa) {
         secilenBolum.style.display = 'block';
     }
 
+    // Üst menüdeki aktif buton göstergesini güncelle
+    document.querySelectorAll('.nav-link').forEach(btn => {
+        const tiklamaGorevi = btn.getAttribute('onclick') || '';
+        if (tiklamaGorevi.includes(`'${sayfa}'`)) {
+            btn.classList.add('aktif');
+        } else {
+            btn.classList.remove('aktif');
+        }
+    });
+
     // Sayfa değiştiğinde ekranı otomatik en başa kaydır
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -204,5 +214,117 @@ function bransFiltrele(secilenBrans, tiklananButon) {
     });
 }
 
-// Sayfa açıldığında tüm maçları çiz
+
 bransFiltrele('hepsi');
+
+const tumOkullar = [
+    { ad: "Vehbi Dinçerler Fen Lisesi", ilce: "Şehitkamil", branslar: ["Basketbol", "Voleybol", "Satranç"] },
+    { ad: "Gaziantep Anadolu Lisesi", ilce: "Şahinbey", branslar: ["Voleybol", "Futbol", "Masa Tenisi"] },
+    { ad: "Hayri Akınal Anadolu Lisesi", ilce: "Şehitkamil", branslar: ["Futbol", "Güreş", "Hentbol"] },
+    { ad: "Hamiyet İbrahim Gözer Anadolu Lisesi", ilce: "Şehitkamil", branslar: ["Voleybol", "Güreş"] },
+    { ad: "Gaziantep Kolej Vakfı Özel Liseleri", ilce: "Şehitkamil", branslar: ["Basketbol", "Yüzme", "Tenis"] },
+    { ad: "Nizip Fen Lisesi", ilce: "Nizip", branslar: ["Voleybol", "Futsal", "Bilek Güreşi"] },
+    { ad: "İslahiye Anadolu Lisesi", ilce: "İslahiye", branslar: ["Futbol", "Kros", "Bocce"] },
+    { ad: "Gaziantep Lisesi", ilce: "Şahinbey", branslar: ["Futbol", "Basketbol", "Atletizm"] },
+    { ad: "Rasyonel Koleji", ilce: "Şehitkamil", branslar: ["Güreş", "Yüzme", "Okçuluk"] }
+];
+
+
+function okulAra() {
+    const inputElemani = document.getElementById('okulAramaInput');
+    if (!inputElemani) return;
+
+    const aramaMetni = inputElemani.value.toLocaleLowerCase('tr-TR').trim();
+    const okulKutusu = document.getElementById('okulListesiKutusu');
+    const sayacKutusu = document.getElementById('sonucSayisi');
+    if (!okulKutusu) return;
+
+    // JavaScript Filtresi: Adında veya İlçesinde aranan kelime geçenleri bul
+    const bulunanOkullar = tumOkullar.filter(okul => {
+        const okulAdi = okul.ad.toLocaleLowerCase('tr-TR');
+        const ilceAdi = okul.ilce.toLocaleLowerCase('tr-TR');
+        return okulAdi.includes(aramaMetni) || ilceAdi.includes(aramaMetni);
+    });
+
+    // Sayacı güncelle
+    if (sayacKutusu) {
+        sayacKutusu.innerText = `Toplam ${bulunanOkullar.length} okul listeleniyor`;
+    }
+
+    // Kutuyu temizle
+    okulKutusu.innerHTML = '';
+
+    // Eşleşen okul yoksa mesaj göster
+    if (bulunanOkullar.length === 0) {
+        okulKutusu.innerHTML = '<p style="color: #64748b; font-size: 14px; grid-column: 1/-1;">Aradığınız kriterlere uygun okul bulunamadı.</p>';
+        return;
+    }
+
+    // Okulları ekrana çiz
+    bulunanOkullar.forEach(okul => {
+        const bransEtiketleri = okul.branslar.map(b => `<span class="etiket-brans">${b}</span>`).join('');
+
+        okulKutusu.innerHTML += `
+            <div class="okul-karti">
+                <div>
+                    <h4><i class="fa-solid fa-graduation-cap"></i> ${okul.ad}</h4>
+                    <span class="etiket-ilce"><i class="fa-solid fa-location-dot"></i> ${okul.ilce}</span>
+                </div>
+                <div class="okul-etiketleri">
+                    ${bransEtiketleri}
+                </div>
+            </div>
+        `;
+    });
+}
+
+// Her iki yazım şeklini de (okulAra ve okulara) destekleyelim
+const okulara = okulAra;
+
+// Sayfa ilk yüklendiğinde okulları otomatik listele
+okulAra();
+// Sayfa Başına Yavaş ve Akıcı Kaydırma Fonksiyonu
+function basaDon() {
+    const baslangic = window.pageYOffset || document.documentElement.scrollTop;
+    const sure = 900; // 900 milisaniye (daha yavaş ve pürüzsüz)
+    let baslangicZamani = null;
+
+    function kaydirmaAdimi(zaman) {
+        if (!baslangicZamani) baslangicZamani = zaman;
+        const gecenZaman = zaman - baslangicZamani;
+        const ilerleme = Math.min(gecenZaman / sure, 1);
+
+        // easeInOutCubic: Başta yavaş, ortada hızlanan, varışta iyice yavaşlayan akıcı matematik formülü
+        const yumusakGecis = ilerleme < 0.5 
+            ? 4 * ilerleme * ilerleme * ilerleme 
+            : 1 - Math.pow(-2 * ilerleme + 2, 3) / 2;
+
+        window.scrollTo(0, baslangic * (1 - yumusakGecis));
+
+        if (gecenZaman < sure) {
+            requestAnimationFrame(kaydirmaAdimi);
+        }
+    }
+
+    requestAnimationFrame(kaydirmaAdimi);
+}
+
+// Otomatik Dinamik Yıl
+const suankiYil = new Date().getFullYear();
+const yilElemani = document.getElementById('yilKutusu');
+if (yilElemani) {
+    yilElemani.innerText = suankiYil;
+}
+
+// Günün Spor Sözü (Her açılışta rastgele motivasyon sözü seçer)
+const sozler = [
+    "Ben sporcunun zeki, çevik ve aynı zamanda ahlaklısını severim. - M. Kemal Atatürk",
+    "Rüyalarınızı gerçekleştirmenin en iyi yolu uyanmaktır. - Muhammed Ali",
+    "Acı geçicidir. Vazgeçmek ise sonsuza dek sürer. - Lance Armstrong",
+    "Eğer pes ederseniz, başkalarının sizin yerinize karar vermesine izin vermiş olursunuz. Ben podyuma her zaman sadece kendim ve milletim için çıktım. - Naim SüleymanOğlu",
+];
+const sozKutusu = document.getElementById('gununSozuKutusu');
+if (sozKutusu) {
+    const rastgeleSoz = sozler[Math.floor(Math.random() * sozler.length)];
+    sozKutusu.innerHTML = `<i class="fa-solid fa-quote-left"></i> ${rastgeleSoz}`;
+}
