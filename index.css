@@ -89,8 +89,8 @@ body {
 /* Sol Logo Grubu */
 .header-logo {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    flex-direction: column;
+    text-align: left;
     cursor: pointer;
     text-decoration: none;
     transition: transform 0.2s ease;
@@ -100,28 +100,8 @@ body {
     transform: translateY(-1px);
 }
 
-.logo-amblem {
-    width: 42px;
-    height: 42px;
-    background: linear-gradient(135deg, #0d3b66 0%, #071e3d 100%);
-    border: 2px solid #f4a261;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #f4a261;
-    font-size: 20px;
-    box-shadow: 0 4px 12px rgba(244, 162, 97, 0.25);
-}
-
-.logo-yazilar {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-}
-
 .logo-ana {
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 800;
     color: #ffffff;
     letter-spacing: 0.5px;
@@ -133,7 +113,7 @@ body {
 }
 
 .logo-alt {
-    font-size: 10px;
+    font-size: 11px;
     color: #94a3b8;
     letter-spacing: 1.2px;
     text-transform: uppercase;
@@ -190,12 +170,6 @@ body {
 .nav-link.aktif i {
     color: #071e3d;
     opacity: 1;
-}
-
-/* Vurgulu Özel Buton (Okullar Arama Butonu) */
-.nav-link.vurgu-btn {
-    border-color: rgba(244, 162, 97, 0.4);
-    color: #f4a261;
 }
 
 /* Mobil Uyumluluk */
@@ -1094,62 +1068,4 @@ body {
         flex-direction: column;
         text-align: center;
     }
-}
-header {
-    background: #071e3d;
-    border-bottom: 3px solid #f4a261;
-    box-shadow: 0 6px 20px rgba(7, 30, 61, 0.25);
-    padding: 18px 20px;
-    text-align: center;
-}
-.header-icerik {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-.logo-alani h1 {
-    color: #ffffff;
-    margin: 0;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 0.8px;/*s*/
-}
-.logo-alt-yazi {
-    display: block;
-    font-size: 11px;
-    color: #f4a261;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;/*s*/
-    font-weight: 600;
-    margin-top: 3px;
-}
-.nav-menu{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.nav-link{
-    background: rgba(255, 255,255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #cbd5e1;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.25s ease;
-}
-.nav-link:hover{
-    background: rgba(244, 162, 97 , 0.15);
-    color: #f4a261;
-    transform: translateY(-2px);
-}
-.nav-link.aktif {
-    background: #f4a261;
-    color: #071e3d;
-    border-color: #f4a261;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(244, 162, 97, 0.35);
-    transform: translateY(-2px);
 }
