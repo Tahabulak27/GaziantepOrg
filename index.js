@@ -328,3 +328,4 @@ if (sozKutusu) {
     const rastgeleSoz = sozler[Math.floor(Math.random() * sozler.length)];
     sozKutusu.innerHTML = `<i class="fa-solid fa-quote-left"></i> ${rastgeleSoz}`;
 }
+

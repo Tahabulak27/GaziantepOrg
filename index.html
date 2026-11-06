@@ -15,16 +15,44 @@
 </head>
 
 <body>
-    <header>
-        <h1 onclick="sayfaDegiştir('home')">GaziantepOkul.Org</h1>
-        <button onclick="sayfaDegiştir('home')" class="nav-link aktif">Ana Sayfa</button>
-        <button onclick="sayfaDegiştir('announcement')" class="nav-link">Duyurular</button>
-        <button onclick="sayfaDegiştir('fixture')" class="nav-link">Fikstür</button>
-        <button onclick="sayfaDegiştir('GCO')" class="nav-link">G.C.O</button>
-        <button onclick="sayfaDegiştir('İfet')" class="nav-link">İfet</button>
-        <button onclick="sayfaDegiştir('OSK')" class="nav-link">O.S.K</button>
-        <button onclick="sayfaDegiştir('Documents')" class="nav-link">Belgeler</button>
-        <button onclick="sayfaDegiştir('Schools')" class="nav-link">Okullar</button>
+    <header class="ana-header">
+        
+        <div class="header-ust-bant">
+            <div class="ust-bant-icerik">
+                <div class="ust-sol">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>T.C. Gençlik ve Spor Bakanlığı • Gaziantep İl Müdürlüğü</span>
+                </div>
+                <div class="ust-sag">
+                    <span class="canli-nokta"></span>
+                    <span>2026 - 2027 Okul Sporları Sezonu</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="header-ana-bar">
+            <div class="header-kapsayici">
+                <div class="header-logo" onclick="sayfaDegiştir('home')">
+                    <div class="logo-yazilar">
+                        <span class="logo-ana">Gaziantep<span>Okul</span>.org</span>
+                        <span class="logo-alt">Okul Sporları Resmi Portalı</span>
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf: Gezinme Menüsü -->
+                <nav class="nav-menuler">
+                    <button onclick="sayfaDegiştir('home')" class="nav-link aktif"><i class="fa-solid fa-house"></i> Ana Sayfa</button>
+                    <button onclick="sayfaDegiştir('announcement')" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Duyurular</button>
+                    <button onclick="sayfaDegiştir('fixture')" class="nav-link"><i class="fa-solid fa-calendar-days"></i> Fikstür</button>
+                    <button onclick="sayfaDegiştir('GCO')" class="nav-link">G.C.O</button>
+                    <button onclick="sayfaDegiştir('İfet')" class="nav-link">İfet</button>
+                    <button onclick="sayfaDegiştir('OSK')" class="nav-link">O.S.K</button>
+                    <button onclick="sayfaDegiştir('Documents')" class="nav-link">Belgeler</button>
+                    <button onclick="sayfaDegiştir('Schools')" class="nav-link vurgu-btn"><i class="fa-solid fa-school"></i> Okullar</button>
+                </nav>
+
+            </div>
+        </div>
     </header>
     <main>
         <div id="home" class="section">

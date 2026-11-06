@@ -8,56 +8,212 @@ body {
     color: #2d3748;
 }
 
-/* Üst Header ve Menü Butonları (Gaziantep Spor Kırmızısı & Degrade) */
-header {
-    background: linear-gradient(135deg, #d90429 0%, #e63946 100%);
-    padding: 18px 20px;
-    box-shadow: 0 4px 18px rgba(217, 4, 41, 0.28);
-    text-align: center;
+/* ===================================================
+   MODERN KURUMSAL HEADER (SOL LOGO - SAĞ MENÜ)
+=================================================== */
+.ana-header {
+    background: #071e3d; /* Footer ile aynı koyu lacivert */
+    border-bottom: 3px solid #f4a261; /* İnce altın sarısı hat */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 8px 24px rgba(7, 30, 61, 0.28);
 }
 
-header h1 {
-    color: #ffffff;
-    margin: 0 0 14px 0;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: 0.8px;
+/* 1. Üst İnce Resmi Bilgi Bandı */
+.header-ust-bant {
+    background: #04142b;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 20px;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.ust-bant-icerik {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ust-sol {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ust-sol i {
+    color: #f4a261;
+}
+
+.ust-sag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #e2e8f0;
+}
+
+/* Yeşil Yanıp Sönen Canlı Sezon Noktası */
+.canli-nokta {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #10b981;
+    animation: nabiz 1.5s infinite ease-in-out;
+}
+
+@keyframes nabiz {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* 2. Ana Bar (Sol Logo - Sağ Menü) */
+.header-ana-bar {
+    padding: 12px 20px;
+}
+
+.header-kapsayici {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Sol Logo Grubu */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     cursor: pointer;
-    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+    transition: transform 0.2s ease;
 }
 
-header h1:hover {
-    opacity: 0.95;
-    transform: scale(1.01);
+.header-logo:hover {
+    transform: translateY(-1px);
+}
+
+.logo-amblem {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #0d3b66 0%, #071e3d 100%);
+    border: 2px solid #f4a261;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f4a261;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(244, 162, 97, 0.25);
+}
+
+.logo-yazilar {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.logo-ana {
+    font-size: 22px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+}
+
+.logo-ana span {
+    color: #f4a261; /* "Okul" kelimesi altın sarısı parlasın */
+}
+
+.logo-alt {
+    font-size: 10px;
+    color: #94a3b8;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+/* Sağ Menü Linkleri */
+.nav-menuler {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .nav-link {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    padding: 7px 15px;
-    margin: 3px;
-    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    padding: 7px 13px;
+    border-radius: 8px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     font-family: inherit;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link i {
+    font-size: 12px;
+    opacity: 0.8;
 }
 
 .nav-link:hover {
-    background: rgba(0, 0, 0, 0.18);
-    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(244, 162, 97, 0.15);
+    color: #f4a261;
+    border-color: #f4a261;
     transform: translateY(-2px);
 }
 
-/* Seçili ve Aktif Menü Butonu (Bembeyaz kart gibi öne çıkar) */
+/* Seçili / Aktif Buton (Altın Sarısı Zemin + Lacivert Yazı) */
 .nav-link.aktif {
-    background: #ffffff;
-    color: #d90429;
-    border-color: #ffffff;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+    background: #f4a261;
+    color: #071e3d;
+    border-color: #f4a261;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(244, 162, 97, 0.35);
     transform: translateY(-2px);
+}
+
+.nav-link.aktif i {
+    color: #071e3d;
+    opacity: 1;
+}
+
+/* Vurgulu Özel Buton (Okullar Arama Butonu) */
+.nav-link.vurgu-btn {
+    border-color: rgba(244, 162, 97, 0.4);
+    color: #f4a261;
+}
+
+/* Mobil Uyumluluk */
+@media (max-width: 900px) {
+    .header-kapsayici {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .nav-menuler {
+        justify-content: center;
+    }
+
+    .ust-bant-icerik {
+        justify-content: center;
+        text-align: center;
+    }
 }
 
 /* Başlangıçta tüm sayfalar gizli olacak */
@@ -857,14 +1013,14 @@ header h1:hover {
     padding-left: 5px;
 }
 
-.footer-iletisim,
+
 .footer-iletişim {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.iletisim-satir,
+
 .iletişim-satir {
     display: flex;
     align-items: center;
@@ -873,7 +1029,6 @@ header h1:hover {
     color: #94a3b8;
 }
 
-.iletisim-satir i,
 .iletişim-satir i {
     color: #f4a261;
     width: 16px;
@@ -939,4 +1094,62 @@ header h1:hover {
         flex-direction: column;
         text-align: center;
     }
+}
+header {
+    background: #071e3d;
+    border-bottom: 3px solid #f4a261;
+    box-shadow: 0 6px 20px rgba(7, 30, 61, 0.25);
+    padding: 18px 20px;
+    text-align: center;
+}
+.header-icerik {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.logo-alani h1 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.8px;/*s*/
+}
+.logo-alt-yazi {
+    display: block;
+    font-size: 11px;
+    color: #f4a261;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;/*s*/
+    font-weight: 600;
+    margin-top: 3px;
+}
+.nav-menu{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.nav-link{
+    background: rgba(255, 255,255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #cbd5e1;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.25s ease;
+}
+.nav-link:hover{
+    background: rgba(244, 162, 97 , 0.15);
+    color: #f4a261;
+    transform: translateY(-2px);
+}
+.nav-link.aktif {
+    background: #f4a261;
+    color: #071e3d;
+    border-color: #f4a261;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(244, 162, 97, 0.35);
+    transform: translateY(-2px);
 }
