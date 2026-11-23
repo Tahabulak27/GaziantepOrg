@@ -295,8 +295,8 @@ function basaDon() {
         const ilerleme = Math.min(gecenZaman / sure, 1);
 
         // easeInOutCubic: Başta yavaş, ortada hızlanan, varışta iyice yavaşlayan akıcı matematik formülü
-        const yumusakGecis = ilerleme < 0.5 
-            ? 4 * ilerleme * ilerleme * ilerleme 
+        const yumusakGecis = ilerleme < 0.5
+            ? 4 * ilerleme * ilerleme * ilerleme
             : 1 - Math.pow(-2 * ilerleme + 2, 3) / 2;
 
         window.scrollTo(0, baslangic * (1 - yumusakGecis));
@@ -328,4 +328,29 @@ if (sozKutusu) {
     const rastgeleSoz = sozler[Math.floor(Math.random() * sozler.length)];
     sozKutusu.innerHTML = `<i class="fa-solid fa-quote-left"></i> ${rastgeleSoz}`;
 }
+const canliSkorlar = [
+    { brans: "Voleybol", ikon: "fa-volleyball", takim1: "Gaziantep Kolej Vakfı", takim2: "H. İbrahim Gözer A.L.", skor: "2 - 1" },
+    { brans: "Basketbol", ikon: "fa-basketball", takim1: "Vehbi Dinçerler Fen L.", takim2: "Gaziantep Anadolu L.", skor: "68 - 62" },
+    { brans: "Futbol", ikon: "fa-futbol", takim1: "Şehitkamil A.L.", takim2: "Gazi Koleji", skor: "3 - 1" },
+    { brans: "Hentbol", ikon: "fa-hand-back-fist", takim1: "Hayri Akınal A.L.", takim2: "İslahiye A.L.", skor: "18 - 14" },
+    { brans: "Güreş", ikon: "fa-shield-halved", takim1: "Rasyonel Koleji", takim2: "Gaziantep Lisesi", skor: "8 - 4" }
+];
+function canliSeritOlustur() {
+    const kutu = document.getElementById('canliSeritKutusu');
+    if (!kutu) return;
+    const kartlarHTML = canliSkorlar.map(mac => `
+        <div class="skor-karti">
+            <i class="fa-solid ${mac.ikon}"></i>
+            <span>${mac.brans}:</span>
+            <b>${mac.takim1}</b>
+            <span class="skor-rakam">${mac.skor}</span>
+            <b>${mac.takim2}</b>
+        </div>
+    `).join('');
+    kutu.innerHTML = `
+        <div class="serit-treni">${kartlarHTML}</div>
+        <div class="serit-treni">${kartlarHTML}</div>
+    `;
+}
+canliSeritOlustur();
 

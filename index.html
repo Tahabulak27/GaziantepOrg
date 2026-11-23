@@ -16,7 +16,7 @@
 
 <body>
     <header class="ana-header">
-        
+
         <div class="header-ust-bant">
             <div class="ust-bant-icerik">
                 <div class="ust-sol">
@@ -39,14 +39,18 @@
 
                 <!-- Sağ Taraf: Gezinme Menüsü -->
                 <nav class="nav-menuler">
-                    <button onclick="sayfaDegiştir('home')" class="nav-link aktif"><i class="fa-solid fa-house"></i> Ana Sayfa</button>
-                    <button onclick="sayfaDegiştir('announcement')" class="nav-link"><i class="fa-solid fa-bullhorn"></i> Duyurular</button>
-                    <button onclick="sayfaDegiştir('fixture')" class="nav-link"><i class="fa-solid fa-calendar-days"></i> Fikstür</button>
+                    <button onclick="sayfaDegiştir('home')" class="nav-link aktif"><i class="fa-solid fa-house"></i> Ana
+                        Sayfa</button>
+                    <button onclick="sayfaDegiştir('announcement')" class="nav-link"><i
+                            class="fa-solid fa-bullhorn"></i> Duyurular</button>
+                    <button onclick="sayfaDegiştir('fixture')" class="nav-link"><i
+                            class="fa-solid fa-calendar-days"></i> Fikstür</button>
                     <button onclick="sayfaDegiştir('GCO')" class="nav-link">G.C.O</button>
                     <button onclick="sayfaDegiştir('İfet')" class="nav-link">İfet</button>
                     <button onclick="sayfaDegiştir('OSK')" class="nav-link">O.S.K</button>
                     <button onclick="sayfaDegiştir('Documents')" class="nav-link">Belgeler</button>
-                    <button onclick="sayfaDegiştir('Schools')" class="nav-link"><i class="fa-solid fa-school"></i> Okullar</button>
+                    <button onclick="sayfaDegiştir('Schools')" class="nav-link"><i class="fa-solid fa-school"></i>
+                        Okullar</button>
                 </nav>
 
             </div>
@@ -54,11 +58,46 @@
     </header>
     <main>
         <div id="home" class="section">
-            <div class="slider-kapsayici">
-                <button class="slider-ok sol-ok" onclick="resimGecis(-1)">❮</button>
-                <div class="slider-fotograf" id="sliderKutusu"></div>
-                <button class="slider-ok sag-ok" onclick="resimGecis(1)">❯</button>
+            <div class="canli-serit-kapsayici">
+                <div class="canli-etiket">
+                    <span class="canli-isik"></span>CANLI
+                </div>
+                <div class="canli-serit-akisi" id="canliSeritKutusu"></div>
             </div>
+            <section class="hero-alani">
+                <div class="hero-kapsayici">
+                    <div class="hero-sol">
+                        <div class="hero-rozet">
+                            <i class="fa-solid  fa-bolt"></i>2026 - 2027 SEZONU BAŞLADI
+                        </div>
+                        <h1 class="hero-baslik">
+                            Gaziantep <span class="altin-yazi">Okul Sporları</span>Portalı
+                        </h1>
+                        <p class="hero-aciklama">Geleceğin şampiyonları burada yetişiyor. 1.200'den fazla okul, 40 branş
+                            ve binlerce sporcunun maç takvimleri, fikstürleri ve resmi duyuruları tek çatı altında.</p>
+                        <div class="hero-aksiyonlar">
+                            <button onclick="sayfaDegiştir('fixture')" class="hero-btn-ana">
+                                <i class="fa-solid fa-trophy"></i> Fikstür & Maçlar
+                            </button>
+                            <button onclick="sayfaDegiştir('Schools')" class="hero-btn-ikincil">
+                                <i class="fa-solid fa-magnifying-glass"></i> Okulunu Bul 
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-sag">
+                        <div class="vitrin-karti">
+                            <div class="vitrin-resim-alani">
+                                <img src="vitringörsel" alt="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Öne Çıkan Spor">
+                                <div class="vitrin-rozet">GÜNÜN ÖNE ÇIKANI</div>
+                            </div>
+                            <div class="vitrin-detayi">
+                                <span class="vitrin-kategori" id="vitrinKategori">VOLEYBOL İL BİRİNCİLİGİ</span>
+                                <h3 class="vitrin-baslik" id="vitrinBaslik">Gençler Kategorisi Final Etabı Heyecanı Başladı</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <div class="hizli-kartlar">
                 <div class="kart" onclick="sayfaDegiştir('fixture')">
                     <div class="kart-ikon"><i class="fa-solid fa-trophy"></i></div>

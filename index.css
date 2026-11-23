@@ -12,8 +12,10 @@ body {
    MODERN KURUMSAL HEADER (SOL LOGO - SAĞ MENÜ)
 =================================================== */
 .ana-header {
-    background: #071e3d; /* Footer ile aynı koyu lacivert */
-    border-bottom: 3px solid #f4a261; /* İnce altın sarısı hat */
+    background: #071e3d;
+    /* Footer ile aynı koyu lacivert */
+    border-bottom: 3px solid #f4a261;
+    /* İnce altın sarısı hat */
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -68,8 +70,17 @@ body {
 }
 
 @keyframes nabiz {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.3); opacity: 0.6; }
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.3);
+        opacity: 0.6;
+    }
 }
 
 /* 2. Ana Bar (Sol Logo - Sağ Menü) */
@@ -109,7 +120,8 @@ body {
 }
 
 .logo-ana span {
-    color: #f4a261; /* "Okul" kelimesi altın sarısı parlasın */
+    color: #f4a261;
+    /* "Okul" kelimesi altın sarısı parlasın */
 }
 
 .logo-alt {
@@ -203,6 +215,201 @@ body {
     display: block;
     text-align: center;
 }
+
+.canli-serit-kapsayici {
+    background: #04142b;
+    border: 1px solid rgba(244, 162, 72, 0.25);
+    border-radius: 12px;
+    margin: 15px auto 25px auto;
+    max-width: 900px;
+    overflow: hidden;
+    /* overflow:*/
+    display: flex;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.canli-etiket {
+    background: #071e3d;
+    border-right: 1px solid rgba(244, 162, 97, 0.3);
+    color: #f4a261;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    /*ögren*/
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    flex-shrink: 0;
+    /* ögren*/
+}
+
+.canli-isik {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: yanipSon 1.5s infinite;
+}
+
+@keyframes yanipSon {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.3;
+        transform: scale(1.3);
+    }
+}
+
+.canli-serit-akisi {
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.serit-treni {
+    display: flex;
+    gap: 30px;
+    padding-left: 20px;
+    animation: seritKaydir 25s linear infinite;
+    flex-shrink: 0;
+}
+
+.canli-serit-kapsayici:hover .serit-treni {
+    animation-play-state: paused;
+}
+
+@keyframes seritKaydir {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+.skor-karti {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #cbd5e1;
+    white-space: nowrap;
+}
+
+.skor-karti i {
+    color: #f4a261;
+}
+
+.skor-karti b {
+    color: #ffffff;
+}
+
+.skor-karti .skor-rakam {
+    background: rgba(244, 162, 97, 0.15);
+    color: #f4a261;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.hero-alani{
+    max-width: 1200px;
+    margin: 10px auto 40pc auto;
+    padding: 0 20px;
+}
+.hero-kapsayici {
+    background: linear-gradient(135deg,#071e3d 0%, #0a2952 50%, #04142b 100%);/*ögren*/
+    border: 1px solid rgba(244, 162, 97, 0.25);
+    border-radius: 20px;
+    padding: 50px 40px;
+    display: grid;
+    grid-template-columns: 1.2fr, 0.9fr;
+    gap: 40px;
+    align-items: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+.hero-rozet{
+    font-size: 40px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+.hero-baslik, .altin-yazi {
+    color: #f4a261;
+    background: linear-gradient(90deg,#f4a261,#ffd166);
+    -webkit-background-clip: text;/*ögren*/
+    -webkit-text-fill-color: transparent;/*ögren*/
+}
+.hero-aciklama {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #94a3b8;
+    margin-bottom: 30px;
+    max-width: 520;
+}
+.hero-aksiyonlar{
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.hero-btn-ana{
+    background: #f4a261;
+    color: #071e3d;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 15px rgba(244, 162, 97, 0.3);
+}
+.hero-btn-ana:hover{
+    transform: translateY(3px);
+    box-shadow: 0 8px 20px rgba(244, 162, 97, 0.5);
+    background: #e76f51;
+    color: #ffffff;
+}
+.hero-btn-ikincil {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+.hero-btn-ikincil:hover {
+    background: rgba(244, 162, 97, 0.15);
+    border-color: #f4a261;
+    color: #f4a261;
+    transform: translateY(-3px);
+}
+.vitrin-karti{
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition:transform 0,4s ease, border-color 0,4s ease;
+}
+
 
 /* Slider Ana Kapsayıcı (Ortalayan kutu) */
 .slider-kapsayici {
