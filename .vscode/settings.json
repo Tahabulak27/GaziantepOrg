@@ -1,4 +1,6 @@
 {
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 500,
     "editor.inlineSuggest.enabled": true,
     "chat.agent.enabled": true,
     "github.copilot.nextEditSuggestions.enabled": true,

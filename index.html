@@ -4,19 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GaziantepOkul.Org</title>
+    <title>GaziantepOkul.Org — Okul Sporları Portalı</title>
     <link rel="stylesheet" href="index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
+    <!-- MODERN MİNİMALİST STICKY NAVİGASYON -->
     <header class="ana-header">
-
         <div class="header-ust-bant">
             <div class="ust-bant-icerik">
                 <div class="ust-sol">
@@ -32,99 +32,129 @@
 
         <div class="header-ana-bar">
             <div class="header-kapsayici">
-                <div class="header-logo" onclick="sayfaDegiştir('home')">
+                <!-- Sol Taraf: Logo -->
+                <a href="#home" onclick="sayfaDegiştir('home'); return false;" class="header-logo">
                     <span class="logo-ana">Gaziantep<span>Okul</span>.org</span>
-                    <span class="logo-alt">Gaziantep Okul Sporları Bilgi Portalı</span>
-                </div>
+                    <span class="logo-alt">Okul Sporları Bilgi Portalı</span>
+                </a>
 
-                <!-- Sağ Taraf: Gezinme Menüsü -->
+                <!-- Sağ Taraf: Tek Sayfa Yumuşak Geçiş Menüsü (ScrollSpy Destekli) -->
                 <nav class="nav-menuler">
-                    <button onclick="sayfaDegiştir('home')" class="nav-link aktif"><i class="fa-solid fa-house"></i> Ana
-                        Sayfa</button>
-                    <button onclick="sayfaDegiştir('announcement')" class="nav-link"><i
-                            class="fa-solid fa-bullhorn"></i> Duyurular</button>
-                    <button onclick="sayfaDegiştir('fixture')" class="nav-link"><i
-                            class="fa-solid fa-calendar-days"></i> Fikstür</button>
-                    <button onclick="sayfaDegiştir('GCO')" class="nav-link">G.C.O</button>
-                    <button onclick="sayfaDegiştir('İfet')" class="nav-link">İfet</button>
-                    <button onclick="sayfaDegiştir('OSK')" class="nav-link">O.S.K</button>
-                    <button onclick="sayfaDegiştir('Documents')" class="nav-link">Belgeler</button>
-                    <button onclick="sayfaDegiştir('Schools')" class="nav-link"><i class="fa-solid fa-school"></i>
-                        Okullar</button>
-                </nav>
 
+                    <button onclick="sayfaDegiştir('home')" data-hedef="home" class="nav-link aktif">
+                        <i class="fa-solid fa-house"></i> Ana Sayfa
+                    </button>
+                    <button onclick="sayfaDegiştir('fixture')" data-hedef="fixture" class="nav-link">
+                        <i class="fa-solid fa-calendar-days"></i> Duyuru & Fikstür
+                    </button>
+                    <button onclick="sayfaDegiştir('projeler')" data-hedef="projeler" class="nav-link">
+                        <i class="fa-solid fa-children"></i> İFET & G.Ç.O
+                    </button>
+                    <button onclick="sayfaDegiştir('Documents')" data-hedef="Documents" class="nav-link">
+                        <i class="fa-solid fa-file-lines"></i> Belgeler
+                    </button>
+                    <button onclick="sayfaDegiştir('Schools')" data-hedef="Schools" class="nav-link">
+                        <i class="fa-solid fa-school"></i> Okullar
+                    </button>
+                    <button onclick="sayfaDegiştir('istatistikAlani')" data-hedef="istatistikAlani" class="nav-link">
+                        <i class="fa-solid fa-chart-simple"></i> İstatistikler
+                    </button>
+                </nav>
             </div>
         </div>
     </header>
-    <main>
-        <div id="home" class="section">
+
+    <main class="sayfa-akisi">
+        <!-- 1. BÖLÜM: ANA SAYFA / HERO -->
+        <section id="home" class="akis-bolumu aktif-bolum">
+            <!-- Canlı Skor Şeridi -->
             <div class="canli-serit-kapsayici">
                 <div class="canli-etiket">
-                    <span class="canli-isik"></span>CANLI
+                    <span class="canli-isik"></span> GÜNÜN SKORLARI
                 </div>
                 <div class="canli-serit-akisi" id="canliSeritKutusu"></div>
             </div>
-            <section class="hero-alani">
+
+            <!-- Modern Geniş Hero Alanı -->
+            <div class="hero-alani">
                 <div class="hero-kapsayici">
                     <div class="hero-sol">
                         <div class="hero-rozet">
-                            <i class="fa-solid  fa-bolt"></i>2026 - 2027 SEZONU BAŞLADI
+                            <i class="fa-solid fa-bolt"></i> 2026 - 2027 SEZONU BAŞLADI
                         </div>
                         <h1 class="hero-baslik">
-                            Gaziantep <span class="altin-yazi">Okul Sporları</span>Portalı
+                            Gaziantep <span class="altin-yazi">Okul Sporları</span> Portalı
                         </h1>
-                        <p class="hero-aciklama">Geleceğin şampiyonları burada yetişiyor. 1.200'den fazla okul, 40 branş
-                            ve binlerce sporcunun maç takvimleri, fikstürleri ve resmi duyuruları tek çatı altında.</p>
+                        <p class="hero-aciklama">
+                            Geleceğin şampiyonları burada yetişiyor. 1.200'den fazla okul, 40 branş ve binlerce
+                            sporcunun maç takvimleri, fikstürleri ve resmi duyuruları tek çatı altında.
+                        </p>
                         <div class="hero-aksiyonlar">
                             <button onclick="sayfaDegiştir('fixture')" class="hero-btn-ana">
                                 <i class="fa-solid fa-trophy"></i> Fikstür & Maçlar
                             </button>
                             <button onclick="sayfaDegiştir('Schools')" class="hero-btn-ikincil">
-                                <i class="fa-solid fa-magnifying-glass"></i> Okulunu Bul 
+                                <i class="fa-solid fa-magnifying-glass"></i> Okulunu Bul
                             </button>
                         </div>
                     </div>
+
                     <div class="hero-sag">
                         <div class="vitrin-karti">
                             <div class="vitrin-resim-alani">
-                                <img src="vitringörsel" alt="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80" alt="Öne Çıkan Spor">
+                                <img id="vitrinGorsel"
+                                    src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1000&q=80"
+                                    alt="Öne Çıkan Spor">
                                 <div class="vitrin-rozet">GÜNÜN ÖNE ÇIKANI</div>
                             </div>
-                            <div class="vitrin-detayi">
-                                <span class="vitrin-kategori" id="vitrinKategori">VOLEYBOL İL BİRİNCİLİGİ</span>
-                                <h3 class="vitrin-baslik" id="vitrinBaslik">Gençler Kategorisi Final Etabı Heyecanı Başladı</h3>
+                            <div class="vitrin-detay">
+                                <span class="vitrin-kategori" id="vitrinKategori">VOLEYBOL İL BİRİNCİLİĞİ</span>
+                                <h3 class="vitrin-baslik" id="vitrinBaslik">Gençler Kategorisi Final Etabı Heyecanı
+                                    Başladı</h3>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+
+            <!-- Hızlı Erişim Kartları (Sonraki adımda burayı birlikte 3D Raf yapacağız!) -->
             <div class="hizli-kartlar">
                 <div class="kart" onclick="sayfaDegiştir('fixture')">
                     <div class="kart-ikon"><i class="fa-solid fa-trophy"></i></div>
                     <h3>Fikstür ve Sonuçlar</h3>
-                    <p>Okullar Arası Maç Takvimi, ve Puan Durumları.</p>
+                    <p>Okullar arası maç takvimi, canlı skorlar ve puan durumları.</p>
                 </div>
-                <div class="kart" onclick="sayfaDegiştir('announcement')">
+                <div class="kart" onclick="sayfaDegiştir('fixture')">
                     <div class="kart-ikon"><i class="fa-solid fa-bullhorn"></i></div>
                     <h3>Son Duyurular</h3>
-                    <p>İl Birinciliği Yarışma Talimatları ve Resmi Bildirimler.</p>
+                    <p>İl Birinciliği yarışma talimatları ve resmi bildirimler.</p>
                 </div>
                 <div class="kart" onclick="sayfaDegiştir('Documents')">
                     <div class="kart-ikon"><i class="fa-solid fa-file-signature"></i></div>
                     <h3>Resmi Belgeler</h3>
-                    <p>Esame Listeleri, Veli İzin Belgeleri ve Başvuru Formları.</p>
+                    <p>Esame listeleri, veli izin belgeleri ve başvuru formları.</p>
                 </div>
-                <div class="kart" onclick="sayfaDegiştir('İfet')">
-                    <div class="kart-ikon"><i class="fa-solid fa-volleyball"></i></div>
-                    <h3>İFET ve G.Ç.O</h3>
-                    <p>Geleneksel Çocuk Oyunları Kuralları ve Şenlik Takvimi</p>
+                <div class="kart" onclick="sayfaDegiştir('Schools')">
+                    <div class="kart-ikon"><i class="fa-solid fa-school"></i></div>
+                    <h3>Okul Kulüpleri</h3>
+                    <p>Gaziantep genelindeki tüm okulları ve branşlarını keşfedin.</p>
                 </div>
             </div>
+        </section>
+
+        <!-- 2. BÖLÜM: DUYURULAR & FİKSTÜR -->
+        <section id="fixture" class="akis-bolumu">
+            <div class="bolum-ust-baslik">
+                <span class="bolum-etiket">01 • PROGRAM & BİLDİRİMLER</span>
+                <h2>Duyurular ve Günün Maç Fikstürü</h2>
+            </div>
+
             <div class="ana-icerik-izgara">
+                <!-- Sol Panel: Duyurular -->
                 <div class="panel-kutu">
                     <div class="panel-baslik">
                         <h3><i class="fa-solid fa-newspaper"></i> Son Duyurular</h3>
-                        <button onclick="sayfaDegiştir('announcement')" class="panel-link">Duyurular</button>
+                        <span class="panel-rozet">Güncel</span>
                     </div>
                     <ul class="duyuru-listesi">
                         <li>
@@ -159,12 +189,15 @@
                         </li>
                     </ul>
                 </div>
+
+                <!-- Sağ Panel: Günün Maç Programı -->
                 <div class="panel-kutu">
                     <div class="panel-baslik">
                         <h3><i class="fa-solid fa-calendar-days"></i> Günün Maç Programı</h3>
-                        <button onclick="sayfaDegiştir('fixture')" class="panel-link">Fikstür ❯</button>
+                        <span class="panel-rozet">Canlı Fikstür</span>
                     </div>
-                    <!-- BRANŞ FİLTRELEME BUTONLARI -->
+
+                    <!-- Branş Filtreleme Butonları -->
                     <div class="brans-seridi">
                         <button class="brans-btn aktif" onclick="bransFiltrele('hepsi', this)">
                             <i class="fa-solid fa-trophy"></i> Tümü
@@ -185,9 +218,41 @@
                     <div class="mac-listesi" id="macListesiKutusu"></div>
                 </div>
             </div>
+        </section>
+
+        <!-- 3. BÖLÜM: İFET, G.Ç.O ve O.S.K -->
+        <section id="projeler" class="akis-bolumu">
+            <div class="bolum-ust-baslik">
+                <span class="bolum-etiket">02 • ÖZEL PROJELER & ŞENLİKLER</span>
+                <h2>İFET, G.Ç.O ve O.S.K</h2>
+                <p>İlkokul fiziksel etkinlikleri, geleneksel çocuk oyunları ve okul spor kulüpleri bilgilendirme alanı.
+                </p>
+            </div>
+            <div class="proje-izgara">
+                <div class="proje-karti">
+                    <div class="proje-rozet">İFET</div>
+                    <h3>İlkokul Fiziksel Etkinlikleri</h3>
+                    <p>İlkokul öğrencilerinin temel hareket becerilerini geliştiren oyun ve yarışma takvimleri.</p>
+                </div>
+                <div class="proje-karti">
+                    <div class="proje-rozet">G.Ç.O</div>
+                    <h3>Geleneksel Çocuk Oyunları</h3>
+                    <p>Yağ satarım, mendil kapmaca, yakan top ve kaleli yakan top il şenliği kuralları.</p>
+                </div>
+                <div class="proje-karti">
+                    <div class="proje-rozet">O.S.K</div>
+                    <h3>Okul Spor Kulüpleri</h3>
+                    <p>Okul spor kulübü kurulum rehberi, tüzük örnekleri ve bakanlık destek süreçleri.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. BÖLÜM: RESMİ BELGELER & FORMLAR -->
+        <section id="Documents" class="akis-bolumu">
             <div class="belge-alani">
-                <div class="belge-baslik">
-                    <h3><i class="fa-solid fa-file-arrow-down"></i> Sık Kullanılan Resmi Belgeler & Formlar</h3>
+                <div class="bolum-ust-baslik">
+                    <span class="bolum-etiket">03 • EVRAKLAR & TALİMATLAR</span>
+                    <h2>Resmi Belgeler ve Formlar</h2>
                     <p>Gençlik ve Spor Bakanlığı onaylı güncel resmi evraklar ve talimatlar.</p>
                 </div>
                 <div class="belge-izgara">
@@ -225,7 +290,28 @@
                     </a>
                 </div>
             </div>
-            <div class="istatistik-alani" id="istatistikAlani">
+        </section>
+
+        <!-- 4. BÖLÜM: OKUL SPOR KULÜPLERİ (CANLI ARAMA) -->
+        <section id="Schools" class="akis-bolumu">
+            <div class="bolum-ust-baslik">
+                <span class="bolum-etiket">03 • OKUL REHBERİ</span>
+                <h2>Gaziantep Okul Spor Kulüpleri</h2>
+                <p>Gaziantep il genelinde turnuvalara katılan okullarımızı ve branşlarını canlı filtreleyin.</p>
+            </div>
+            <div class="arama-kapsayici">
+                <i class="fa-solid fa-magnifying-glass arama-ikon"></i>
+                <input type="text" id="okulAramaInput"
+                    placeholder="Okul adı veya ilçe ara (Örnek: Gaziantep Anadolu Lisesi, Şehitkamil, Nizip...)"
+                    oninput="okulAra()">
+            </div>
+            <div class="sonuc-bilgi" id="sonucSayisi"></div>
+            <div class="okul-izgara" id="okulListesiKutusu"></div>
+        </section>
+
+        <!-- 5. BÖLÜM: SAYILARLA GAZİANTEP -->
+        <section id="istatistikAlani" class="akis-bolumu">
+            <div class="istatistik-alani">
                 <div class="istatistik-kutu">
                     <i class="fa-solid fa-school"></i>
                     <div class="sayi-grup">
@@ -238,7 +324,7 @@
                     <div class="sayi-grup">
                         <span class="sayac-sayi" data-hedef="12500">0</span><span>+</span>
                     </div>
-                    <span class="etiket">Lisanslı Sporcular</span>
+                    <span class="etiket">Lisanslı Sporcu</span>
                 </div>
                 <div class="istatistik-kutu">
                     <i class="fa-solid fa-medal"></i>
@@ -255,94 +341,49 @@
                     <span class="etiket">Madalya & Kupa</span>
                 </div>
             </div>
-
-        </div>
-        <div id="announcement" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <h2>Duyurular</h2>
-            <p>Burası duyurular bölümü.</p>
-        </div>
-        <div id="fixture" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <h2>Fikstür</h2>
-            <p>Burası fikstür bölümü.</p>
-        </div>
-        <div id="GCO" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <h2>G.C.O</h2>
-            <p>Burası G.C.O bölümü.</p>
-        </div>
-        <div id="İfet" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <h2>İfet</h2>
-            <p>Burası İfet bölümü.</p>
-        </div>
-        <div id="OSK" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <h2>O.S.K</h2>
-            <p>Burası O.S.K bölümü.</p>
-        </div>
-        <div id="Documents" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <h2>Belgeler</h2>
-            <p>Burası Belgeler bölümü.</p>
-        </div>
-        <div id="Schools" class="section">
-            <button onclick="sayfaDegiştir('home')" class="geri-buton"><i class="fa-solid fa-arrow-left"></i> Ana
-                Sayfaya Dön</button>
-            <div class="okul-arama-baslik">
-                <h2><i class="fa-solid fa-school"></i> Gaziantep Okul Spor Kulüpleri</h2>
-                <p>Gaziantep il genelinde turnuvalara katılan okullarımızı canlı filtreleyin.</p>
-            </div>
-            <div class="arama-kapsayici">
-                <i class="fa-solid fa-magnifying-glass arama-ikon"></i>
-                <input type="text" id="okulAramaInput"
-                    placeholder="Okul Adı Veya İlçe Ara (Örnek: Gaziantep Anadolu Lisesi, Şehitkamil, Nizip...)"
-                    oninput="okulAra()">
-            </div>
-            <div class="sonuc-bilgi" id="sonucSayisi"></div>
-            <div class="okul-izgara" id="okulListesiKutusu"></div>
-
-        </div>
+        </section>
     </main>
+
+    <!-- MODERN FOOTER & OTOMATİK DEĞİŞEN SPOR SÖZLERİ -->
     <footer class="ana-footer">
-        <!-- Günün Spor Sözü (JavaScript ile Rastgele Seçilir) -->
-        <div class="footer-soz-alani" id="gununSozuKutusu"></div>
+        <!-- Otomatik Değişen Motivasyon Sözleri (7 saniyede bir akıcı geçiş) -->
+        <div class="footer-soz-kapsayici">
+            <div class="footer-soz-etiket">
+                <i class="fa-solid fa-quote-left"></i> GÜNÜN SPOR SÖZÜ
+            </div>
+            <div class="footer-soz-alani" id="gununSozuKutusu"></div>
+            <div class="soz-noktalari" id="sozNoktalari"></div>
+        </div>
 
         <div class="footer-icerik">
             <div class="footer-kolon">
                 <div class="footer-logo">
-                    <span>GaziantepOkul.Org</span>
+                    <span>Gaziantep<b>Okul</b>.org</span>
                 </div>
                 <p class="footer-aciklama">Gaziantep okul sporları fikstürleri, duyurular ve okul spor kulüpleri resmi
                     bilgilendirme platformu.</p>
                 <div class="footer-sosyal">
-                    <a href="https://x.com/gaziantepgsb" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="https://instagram.com/gaziantepgsb" target="_blank"><i
+                    <a href="https://x.com/gaziantepgsb" target="_blank" aria-label="X"><i
+                            class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://instagram.com/gaziantepgsb" target="_blank" aria-label="Instagram"><i
                             class="fa-brands fa-instagram"></i></a>
-                    <a href="https://www.youtube.com/@gencliksporbak" target="_blank"><i
+                    <a href="https://www.youtube.com/@gencliksporbak" target="_blank" aria-label="YouTube"><i
                             class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
             <div class="footer-kolon">
-                <h4 class="footer-baslik">Hızlı Menü</h4>
+                <h4 class="footer-baslik">Hızlı Geçiş</h4>
                 <ul class="footer-linkler">
-                    <li><a href="javascript:void(0)" onclick="sayfaDegiştir('home')"><i
+                    <li><a href="#home" onclick="sayfaDegiştir('home'); return false;"><i
                                 class="fa-solid fa-angle-right"></i> Ana Sayfa</a></li>
-                    <li><a href="javascript:void(0)" onclick="sayfaDegiştir('announcement')"><i
-                                class="fa-solid fa-angle-right"></i> Duyurular</a></li>
-                    <li><a href="javascript:void(0)" onclick="sayfaDegiştir('fixture')"><i
-                                class="fa-solid fa-angle-right"></i> Fikstür</a></li>
-                    <li><a href="javascript:void(0)" onclick="sayfaDegiştir('Schools')"><i
-                                class="fa-solid fa-angle-right"></i> Okullar</a></li>
-                    <li><a href="javascript:void(0)" onclick="sayfaDegiştir('Documents')"><i
-                                class="fa-solid fa-angle-right"></i> Belgeler</a></li>
+                    <li><a href="#fixture" onclick="sayfaDegiştir('fixture'); return false;"><i
+                                class="fa-solid fa-angle-right"></i> Duyuru & Fikstür</a></li>
+                    <li><a href="#Documents" onclick="sayfaDegiştir('Documents'); return false;"><i
+                                class="fa-solid fa-angle-right"></i> Resmi Belgeler</a></li>
+                    <li><a href="#Schools" onclick="sayfaDegiştir('Schools'); return false;"><i
+                                class="fa-solid fa-angle-right"></i> Okul Kulüpleri</a></li>
+                    <li><a href="#istatistikAlani" onclick="sayfaDegiştir('istatistikAlani'); return false;"><i
+                                class="fa-solid fa-angle-right"></i> İstatistikler</a></li>
                 </ul>
             </div>
             <div class="footer-kolon">
@@ -353,7 +394,8 @@
                         <span>Kamil Ocak Spor Salonu / Gaziantep</span>
                     </div>
                     <div class="iletisim-satir">
-                        <i class="fa-solid fa-phone"></i><span> 0 (342) 231 10 27</span>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>0 (342) 231 10 27</span>
                     </div>
                     <div class="iletisim-satir">
                         <i class="fa-solid fa-envelope"></i>
@@ -362,14 +404,15 @@
                 </div>
             </div>
         </div>
+
         <div class="footer-alt">
             <div class="footer-alt-icerik">
                 <p>© <span id="yilKutusu"></span> GaziantepOkul.Org — Tüm hakları saklıdır.</p>
                 <button onclick="basaDon()" class="basa-don-btn"><i class="fa-solid fa-arrow-up"></i> Başa Dön</button>
             </div>
         </div>
-
     </footer>
+
     <script src="index.js"></script>
 </body>
 
