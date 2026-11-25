@@ -59,6 +59,9 @@
                     <button onclick="sayfaDegiştir('istatistikAlani')" data-hedef="istatistikAlani" class="nav-link">
                         <i class="fa-solid fa-chart-simple"></i> İstatistikler
                     </button>
+                    <button onclick="temaDegistir()" id="temaBtn" class="tema-btn" aria-label="Tema Değiştir">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
                 </nav>
             </div>
         </div>
@@ -105,7 +108,7 @@
                                 <img id="vitrinGorsel"
                                     src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=1000&q=80"
                                     alt="Öne Çıkan Spor">
-                                <div class="vitrin-rozet">GÜNÜN ÖNE ÇIKANI</div>
+                                <div class="vitrin-rozet">GÜNÜN ÖNE ÇIKANLARI</div>
                             </div>
                             <div class="vitrin-detay">
                                 <span class="vitrin-kategori" id="vitrinKategori">VOLEYBOL İL BİRİNCİLİĞİ</span>
@@ -159,8 +162,8 @@
                     <ul class="duyuru-listesi">
                         <li>
                             <div class="tarih-kutusu">
-                                <span class="gun">25</span>
-                                <span class="ay">KASIM</span>
+                                <span class="gun">3</span>
+                                <span class="ay">ARALIK</span>
                             </div>
                             <div class="duyuru-icerik">
                                 <h4>Voleybol Gençler A İl Birinciliği Teknik Toplantısı</h4>
@@ -169,8 +172,8 @@
                         </li>
                         <li>
                             <div class="tarih-kutusu">
-                                <span class="gun">20</span>
-                                <span class="ay">KASIM</span>
+                                <span class="gun">7</span>
+                                <span class="ay">ARALIK</span>
                             </div>
                             <div class="duyuru-icerik">
                                 <h4>İFET ve G.Ç.O İlkokul Şenlikleri Kayıtları Başladı</h4>
@@ -179,12 +182,43 @@
                         </li>
                         <li>
                             <div class="tarih-kutusu">
-                                <span class="gun">15</span>
+                                <span class="gun">28</span>
                                 <span class="ay">KASIM</span>
                             </div>
                             <div class="duyuru-icerik">
                                 <h4>Basketbol Yıldızlar Kategorisi Tertip Komitesi Kararları</h4>
                                 <p>Kamil Ocak Spor Salonu maç saatleri güncellenmiştir.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tarih-kutusu">
+                                <span class="gun">5</span>
+                                <span class="ay">OCAK</span>
+                            </div>
+                            <div class="duyuru-icerik">
+                                <h4>Futbol Gençler A Grubu Saha ve Hakem Atamaları</h4>
+                                <p>Akkent ve Gazikent sahalarındaki maçların fikstür saatleri kesinleşti.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tarih-kutusu">
+                                <span class="gun">23</span>
+                                <span class="ay">ARALIK</span>
+                            </div>
+                            <div class="duyuru-icerik">
+                                <h4>Atletizm ve Kros İl Seçmeleri Başvuru Duyurusu</h4>
+                                <p>Sporcu lisans işlemlerinin müsabakadan en geç 48 saat önce tamamlanması
+                                    gerekmektedir.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="tarih-kutusu">
+                                <span class="gun">13</span>
+                                <span class="ay">ARALIK</span>
+                            </div>
+                            <div class="duyuru-icerik">
+                                <h4>Okul Sporları Sağlık Raporu ve Veli İzin Belgeleri</h4>
+                                <p>Yeni sezon Ek-5 ve sağlık beyanı formları Belgeler bölümünde güncellendi.</p>
                             </div>
                         </li>
                     </ul>
@@ -194,7 +228,7 @@
                 <div class="panel-kutu">
                     <div class="panel-baslik">
                         <h3><i class="fa-solid fa-calendar-days"></i> Günün Maç Programı</h3>
-                        <span class="panel-rozet">Canlı Fikstür</span>
+                        <span class="panel-rozet">Fikstür</span>
                     </div>
 
                     <!-- Branş Filtreleme Butonları -->
@@ -229,17 +263,17 @@
                 </p>
             </div>
             <div class="proje-izgara">
-                <div class="proje-karti">
+                <div class="proje-karti" onclick="projeDetayAc('ifet')">
                     <div class="proje-rozet">İFET</div>
                     <h3>İlkokul Fiziksel Etkinlikleri</h3>
                     <p>İlkokul öğrencilerinin temel hareket becerilerini geliştiren oyun ve yarışma takvimleri.</p>
                 </div>
-                <div class="proje-karti">
+                <div class="proje-karti" onclick="projeDetayAc('gco')">
                     <div class="proje-rozet">G.Ç.O</div>
                     <h3>Geleneksel Çocuk Oyunları</h3>
                     <p>Yağ satarım, mendil kapmaca, yakan top ve kaleli yakan top il şenliği kuralları.</p>
                 </div>
-                <div class="proje-karti">
+                <div class="proje-karti" onclick="projeDetayAc('osk')">
                     <div class="proje-rozet">O.S.K</div>
                     <h3>Okul Spor Kulüpleri</h3>
                     <p>Okul spor kulübü kurulum rehberi, tüzük örnekleri ve bakanlık destek süreçleri.</p>
@@ -295,15 +329,33 @@
         <!-- 4. BÖLÜM: OKUL SPOR KULÜPLERİ (CANLI ARAMA) -->
         <section id="Schools" class="akis-bolumu">
             <div class="bolum-ust-baslik">
-                <span class="bolum-etiket">03 • OKUL REHBERİ</span>
+                <span class="bolum-etiket">04 • OKUL REHBERİ</span>
                 <h2>Gaziantep Okul Spor Kulüpleri</h2>
-                <p>Gaziantep il genelinde turnuvalara katılan okullarımızı ve branşlarını canlı filtreleyin.</p>
+                <p>Gaziantep il genelindeki tüm ilkokul, ortaokul, lise ve kolejleri canlı arayın ve filtreleyin.</p>
             </div>
             <div class="arama-kapsayici">
                 <i class="fa-solid fa-magnifying-glass arama-ikon"></i>
                 <input type="text" id="okulAramaInput"
-                    placeholder="Okul adı veya ilçe ara (Örnek: Gaziantep Anadolu Lisesi, Şehitkamil, Nizip...)"
+                    placeholder="Okul adı veya ilçe ara (Örnek: Hamiyet İbrahim, Atatürk İlkokulu, Doğa Koleji, Nizip...)"
                     oninput="okulAra()">
+            </div>
+            <!-- Kademe Filtre Butonları -->
+            <div class="kademe-seridi">
+                <button class="kademe-btn aktif" onclick="kademeFiltrele('hepsi', this)">
+                    <i class="fa-solid fa-layer-group"></i> Tümü
+                </button>
+                <button class="kademe-btn" onclick="kademeFiltrele('ilkokul', this)">
+                    <i class="fa-solid fa-child"></i> İlkokul
+                </button>
+                <button class="kademe-btn" onclick="kademeFiltrele('ortaokul', this)">
+                    <i class="fa-solid fa-book-open"></i> Ortaokul
+                </button>
+                <button class="kademe-btn" onclick="kademeFiltrele('lise', this)">
+                    <i class="fa-solid fa-graduation-cap"></i> Lise
+                </button>
+                <button class="kademe-btn" onclick="kademeFiltrele('kolej', this)">
+                    <i class="fa-solid fa-award"></i> Kolej & Özel
+                </button>
             </div>
             <div class="sonuc-bilgi" id="sonucSayisi"></div>
             <div class="okul-izgara" id="okulListesiKutusu"></div>
@@ -412,6 +464,27 @@
             </div>
         </div>
     </footer>
+
+    <!-- OKUL DETAY & TARİHÇE PENCERESİ (MODAL) -->
+    <div class="okul-modal-arka" id="okulModal" onclick="modalDisTiklama(event)">
+        <div class="okul-modal-kutu">
+            <button class="modal-kapat" onclick="okulDetayKapat()" aria-label="Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-ust-rozetler">
+                <span class="modal-ilce" id="modalIlce"></span>
+                <span class="modal-kurulus" id="modalKurulus"></span>
+            </div>
+            <h2 class="modal-okul-adi" id="modalOkulAdi"></h2>
+            <p class="modal-tarihce" id="modalTarihce"></p>
+            <div class="modal-basari-kutusu">
+                <i class="fa-solid fa-trophy"></i>
+                <span id="modalBasarilar"></span>
+            </div>
+            <div class="modal-branslar-baslik">Aktif Spor Branşları</div>
+            <div class="okul-etiketleri" id="modalBranslar"></div>
+        </div>
+    </div>
 
     <script src="index.js"></script>
 </body>

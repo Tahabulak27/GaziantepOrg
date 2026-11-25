@@ -174,7 +174,7 @@ h1, h2, h3, h4, .logo-ana {
 =================================================== */
 .sayfa-akisi {
     width: 100%;
-    padding-bottom: 40px;
+    padding-bottom: 10px;
 }
 
 .akis-bolumu {
@@ -183,6 +183,10 @@ h1, h2, h3, h4, .logo-ana {
     margin: 0 auto 56px auto;
     scroll-margin-top: 115px; /* Sticky header altında kalmaması için kaydırma payı */
     transition: all 0.4s ease;
+}
+
+#istatistikAlani.akis-bolumu {
+    margin-bottom: 14px; /* İstatistik kartları footer'a yakın dursun */
 }
 
 #home.akis-bolumu {
@@ -442,14 +446,18 @@ h1, h2, h3, h4, .logo-ana {
 
 .vitrin-resim-alani {
     position: relative;
-    height: 250px;
+    aspect-ratio: 16 / 10;
+    background: #141414; /* Farklı en-boy oranındaki GSB/MEB fotoğrafları kırpılmadan şık çerçevede durur */
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .vitrin-resim-alani img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain; /* Fotoğrafın hiçbir yerini (başlık, yüz, yazı) kesmeden %100 tamamını gösterir */
     transition: transform 0.6s ease, opacity 0.4s ease;
 }
 
@@ -560,7 +568,7 @@ h1, h2, h3, h4, .logo-ana {
     display: grid;
     grid-template-columns: 1fr 1.25fr;
     gap: 24px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .panel-kutu {
@@ -891,6 +899,56 @@ h1, h2, h3, h4, .logo-ana {
     box-shadow: 0 0 0 4px var(--vurgu-yumusak);
 }
 
+/* Okul Kademe Filtre Şeridi (İlkokul, Ortaokul, Lise, Kolej) */
+.kademe-seridi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.kademe-btn {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    color: var(--yazi-ikincil);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    box-shadow: var(--golge);
+}
+
+.kademe-btn:hover {
+    color: var(--yazi-ana);
+    border-color: var(--yazi-ana);
+}
+
+.kademe-btn.aktif {
+    background: var(--yazi-ana);
+    color: #ffffff;
+    border-color: var(--yazi-ana);
+}
+
+.okul-kademe-rozet {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--vurgu-yumusak);
+    color: var(--vurgu);
+    margin-bottom: 8px;
+}
+
 .sonuc-bilgi {
     font-size: 13px;
     font-weight: 600;
@@ -1007,7 +1065,7 @@ h1, h2, h3, h4, .logo-ana {
 .ana-footer {
     background: #111111;
     color: #e5e7eb;
-    margin-top: 40px;
+    margin-top: 10px;
     border-top-left-radius: 32px;
     border-top-right-radius: 32px;
     overflow: hidden;
@@ -1328,4 +1386,224 @@ h1, h2, h3, h4, .logo-ana {
     .proje-izgara {
         grid-template-columns: 1fr;
     }
+}
+
+/* ===================================================
+   12. OKUL DETAY & TARİHÇE PENCERESİ (MODAL)
+=================================================== */
+.okul-karti {
+    cursor: pointer;
+}
+
+.okul-modal-arka {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 17, 17, 0.55);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.okul-modal-arka.acik {
+    display: flex;
+}
+
+.okul-modal-kutu {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 24px;
+    padding: 34px;
+    max-width: 580px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+    animation: modalAcil 0.25s ease;
+}
+
+@keyframes modalAcil {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-kapat {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--cizgi);
+    background: var(--zemin);
+    color: var(--yazi-ana);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.modal-kapat:hover {
+    background: var(--vurgu);
+    color: #ffffff;
+    border-color: var(--vurgu);
+}
+
+.modal-ust-rozetler {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.modal-ilce,
+.modal-kurulus {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.modal-ilce {
+    background: var(--vurgu-yumusak);
+    color: var(--vurgu);
+}
+
+.modal-kurulus {
+    background: var(--zemin);
+    color: var(--yazi-ikincil);
+}
+
+.modal-okul-adi {
+    margin: 0 0 14px 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--yazi-ana);
+}
+
+.modal-tarihce {
+    margin: 0 0 20px 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--yazi-ikincil);
+}
+
+.modal-basari-kutusu {
+    background: var(--zemin);
+    border-left: 3px solid var(--vurgu);
+    padding: 14px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--yazi-ana);
+    margin-bottom: 20px;
+}
+
+.modal-basari-kutusu i {
+    color: var(--vurgu);
+    font-size: 18px;
+}
+
+.modal-branslar-baslik {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--yazi-ikincil);
+    margin-bottom: 10px;
+}
+.proje-karti {
+    cursor: pointer;
+}
+.gizli-gel {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.gizli-gel.gorundu{
+    opacity: 1;
+    transform: translateY(0);
+}
+.tema-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--cizgi);
+    background: var(--zemin);
+    color: var(--yazi-ana);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+.tema-btn:hover{
+    border-color: var(--vurgu);
+    color: var(--vurgu);
+    transform: rotate(18deg);
+}
+body.gece-modu{
+    --zemin:#0c0d10;
+    --yuzey: #16181e;
+    --yuzey-ikincil: #1e2129;
+    --yazi-ana: #f3f4f6;
+    --yazi-ikincil: #9ca3af;
+    --cizgi: rgba(255, 255, 255, 0.09);
+    --golge: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --golge-hover: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+body.gece-modu .ana-header{
+    background: rgba(18,20,26,0.85);
+}
+
+/* Gece modunda siyah zeminli elemanların beyaz üstüne beyaz olmaması için kontrast düzeltmeleri */
+body.gece-modu .header-ust-bant {
+    background: #060709;
+    color: #d1d5db;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+body.gece-modu .canli-etiket {
+    background: #1e2129;
+    color: #ffffff;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.gece-modu .hero-btn-ana {
+    background: var(--vurgu);
+    color: #ffffff;
+}
+
+body.gece-modu .hero-btn-ana:hover {
+    background: var(--vurgu-koyu);
+}
+
+body.gece-modu .tarih-kutusu {
+    background: #232732;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.gece-modu .brans-btn.aktif,
+body.gece-modu .kademe-btn.aktif {
+    background: var(--vurgu);
+    color: #ffffff;
+    border-color: var(--vurgu);
+}
+
+body.gece-modu .nav-link:hover {
+    background: rgba(255, 255, 255, 0.08);
 }
