@@ -196,6 +196,19 @@ function vitrinGoster(index) {
 }
 
 canliHaberleriYukle();
+// Günün Öne Çıkanı kartına tıklanınca seçili haberi hafızaya alıp haber/haber.html sayfasına gider
+function habereGit() {
+    // vitrinHaberleri[vitrinSira]: Ekranda o an hangi haber gösteriliyorsa onu listeden seçer
+    const aktifHaber = vitrinHaberleri[vitrinSira];
+    if (!aktifHaber) return; // Eğer henüz haber yüklenmediyse işlemi durdur
+
+    // JSON.stringify(): JavaScript objesini düz metne çevirir (tarayıcı hafızası sadece metin saklayabilir)
+    // sessionStorage.setItem(): Veriyi yeni açılacak haber.html sayfasına taşımak için geçici tarayıcı hafızasına yazar
+    sessionStorage.setItem('seciliHaber', JSON.stringify(aktifHaber));
+
+    // window.location.href: Tarayıcıyı belirttiğimiz yeni HTML sayfasına (haber klasörünün içine) yönlendirir
+    window.location.href = 'haber/haber.html';
+}
 
 // ===================================================
 // 4. ANİMASYONLU İSTATİSTİK SAYAÇLARI

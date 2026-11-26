@@ -437,6 +437,7 @@ h1, h2, h3, h4, .logo-ana {
     border-radius: 20px;
     overflow: hidden;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
+    cursor: pointer;
 }
 
 .vitrin-karti:hover {
@@ -446,18 +447,16 @@ h1, h2, h3, h4, .logo-ana {
 
 .vitrin-resim-alani {
     position: relative;
-    aspect-ratio: 16 / 10;
-    background: #141414; /* Farklı en-boy oranındaki GSB/MEB fotoğrafları kırpılmadan şık çerçevede durur */
+    aspect-ratio: 16 / 9;
+    background: var(--zemin);
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .vitrin-resim-alani img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Fotoğrafın hiçbir yerini (başlık, yüz, yazı) kesmeden %100 tamamını gösterir */
+    object-fit: cover;            /* Siyah boşluk bırakmadan çerçeveyi kenardan kenara tam doldurur */
+    object-position: center 20%;  /* İnsanların başlarının ve üst yazıların kesilmesini önler */
     transition: transform 0.6s ease, opacity 0.4s ease;
 }
 
@@ -1606,4 +1605,86 @@ body.gece-modu .kademe-btn.aktif {
 
 body.gece-modu .nav-link:hover {
     background: rgba(255, 255, 255, 0.08);
+}
+.yonetici-bolumu {
+    margin-bottom: 32px;
+}
+
+.yonetici-izgara {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.yonetici-karti {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 22px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: var(--golge);
+    transition: all 0.3s ease;
+}
+
+.yonetici-karti:hover {
+    border-color: var(--vurgu);
+    transform: translateY(-4px);
+    box-shadow: var(--golge-hover);
+}
+
+.yonetici-foto {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    overflow: hidden;
+    flex-shrink: 0; /* Kutu daralsa bile fotoğraf asla ezilip büzüşmez */
+    border: 2px solid var(--cizgi);
+    background: var(--zemin);
+}
+
+.yonetici-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center; /* Portre fotoğraflarda yüzün ve başın kesilmesini önler */
+}
+
+.yonetici-unvan {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--vurgu);
+    background: var(--vurgu-yumusak);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.yonetici-bilgi h3 {
+    margin: 0 0 6px 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--yazi-ana);
+}
+
+.yonetici-bilgi p {
+    margin: 0;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--yazi-ikincil);
+}
+
+@media (max-width: 900px) {
+    .yonetici-izgara {
+        grid-template-columns: 1fr;
+    }
+    .yonetici-karti {
+        flex-direction: column;
+        text-align: center;
+    }
 }

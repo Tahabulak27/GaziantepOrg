@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haber Detayı — GaziantepOkul.Org</title>
+    <!-- Ortak renk değişkenleri ve gece modu için üst klasördeki (../) index.css -->
+    <link rel="stylesheet" href="../index.css">
+    <!-- Sadece bu sayfaya özel stiller için haber.css -->
+    <link rel="stylesheet" href="haber.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <main class="haber-sayfa">
+        <a href="../index.html" class="geri-don-btn">
+            <i class="fa-solid fa-arrow-left"></i> Ana Sayfaya Dön
+        </a>
+
+        <article class="haber-detay-kart">
+            <div class="haber-kapak">
+                <img id="detayResim" src="" alt="Haber Görseli">
+            </div>
+            <div class="haber-govde">
+                <span class="bolum-etiket" id="detayKategori">GÜNCEL HABER</span>
+                <h1 id="detayBaslik">Haber Yükleniyor...</h1>
+                <div class="haber-metin" id="detayMetin">
+                    <p>Haber detayları hazırlanıyor...</p>
+                </div>
+
+                <div class="haber-alt-aksiyon">
+                    <a href="../index.html" class="hero-btn-ikincil haber-link-btn">
+                        <i class="fa-solid fa-house"></i> Ana Sayfaya Dön
+                    </a>
+                    <a id="mebResmiLink" href="#" target="_blank" class="hero-btn-ana haber-link-btn meb-gizli">
+                        MEB Resmi Sayfasında Aç <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Sadece bu sayfanın JavaScript dosyası -->
+    <script src="haber.js"></script>
+</body>
+
+</html>

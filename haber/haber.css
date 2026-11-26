@@ -1,0 +1,102 @@
+/* ===================================================
+   HABER DETAY SAYFASI STİLLERİ
+=================================================== */
+.haber-sayfa {
+    width: var(--genislik);
+    max-width: 960px;
+    margin: 32px auto 60px auto;
+}
+
+.geri-don-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--yuzey);
+    color: var(--yazi-ana);
+    border: 1px solid var(--cizgi);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--golge);
+    margin-bottom: 24px;
+    transition: all 0.25s ease;
+}
+
+.geri-don-btn:hover {
+    border-color: var(--vurgu);
+    color: var(--vurgu);
+    transform: translateX(-4px);
+}
+
+.haber-detay-kart {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: var(--golge);
+}
+
+.haber-kapak {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--zemin);
+    overflow: hidden;
+}
+
+.haber-kapak img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.haber-govde {
+    padding: 36px 40px;
+}
+
+.haber-govde h1 {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+    margin: 12px 0 22px 0;
+    color: var(--yazi-ana);
+}
+
+.haber-metin p {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--yazi-ikincil);
+    margin: 0 0 16px 0;
+}
+
+.haber-alt-aksiyon {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--cizgi);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.haber-link-btn {
+    text-decoration: none;
+}
+
+.meb-gizli {
+    display: none;
+}
+
+@media (max-width: 680px) {
+    .haber-govde {
+        padding: 24px 20px;
+    }
+    .haber-govde h1 {
+        font-size: 24px;
+    }
+}
